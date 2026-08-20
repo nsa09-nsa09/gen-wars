@@ -1,0 +1,52 @@
+:root {
+  /* ── surfaces — warm light glassmorphism ─────────────── */
+  --bg-base: #eae4da;
+  --glass: rgba(255, 255, 255, 0.42);
+  --glass-strong: rgba(255, 255, 255, 0.74);
+  --glass-solid: #ffffff;
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-line: rgba(120, 100, 60, 0.14);
+
+  /* ── accent — amber ──────────────────────────────────── */
+  --accent: #f5b31f;
+  --accent-deep: #e09b0c;
+  --accent-soft: #ffe7a8;
+  --accent-wash: rgba(245, 179, 31, 0.16);
+
+  /* ── ink ─────────────────────────────────────────────── */
+  --ink: #1a1a1a;
+  --ink-2: #3d3a34;
+  --muted: #7c766b;
+
+  /* ── geometry ────────────────────────────────────────── */
+  --r-lg: 34px;
+  --r-md: 22px;
+  --r-sm: 14px;
+  --r-pill: 999px;
+  --blur: blur(26px) saturate(160%);
+
+  /* ── depth ───────────────────────────────────────────── */
+  --shadow-soft: 0 18px 50px rgba(70, 52, 18, 0.14);
+  --shadow-card: 0 10px 30px rgba(70, 52, 18, 0.1);
+  --shadow-lift: 0 22px 60px rgba(70, 52, 18, 0.2);
+  --glow-amber: 0 8px 24px rgba(245, 179, 31, 0.45);
+
+  /* ── type ────────────────────────────────────────────── */
+  --font-display: 'Grenze Gotisch', 'Palatino Linotype', 'Book Antiqua', serif;
+  --font-ui: 'Poppins', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body: var(--font-ui);
+
+  --t-label: 12px;
+
+  /* ── motion ──────────────────────────────────────────── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap: cubic-bezier(0.34, 1.32, 0.44, 1);
+
+  /* ── stage geometry (presentation mode) ──────────────── */
+  --stage-w: 1920px;
+  --stage-h: 1080px;
+  --rail-w: 96px;
+
+  /* drop any artwork at public/backdrop.jpg and it takes over the backdrop */
+  --backdrop-image: url('/backdrop.jpg');
+}

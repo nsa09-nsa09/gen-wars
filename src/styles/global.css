@@ -1,0 +1,345 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* floating nav clearance for anchor jumps */
+  scroll-padding-top: 172px;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+/* presentation mode pins the viewport */
+html.deck-mode,
+html.deck-mode body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-base);
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  color: inherit;
+  background: none;
+  border: none;
+  border-radius: var(--r-pill);
+  cursor: pointer;
+}
+
+/* ── glass primitives ─────────────────────────────────── */
+.glass,
+.glass-strong {
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  box-shadow: var(--shadow-soft);
+}
+
+.glass {
+  background: var(--glass);
+}
+
+.glass-strong {
+  background: var(--glass-strong);
+}
+
+/* ── controls ─────────────────────────────────────────── */
+
+/* the reference's signature pill: white capsule, label left, amber arrow badge right */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 62px;
+  padding: 8px 8px 8px 26px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--glass-solid);
+  border-radius: var(--r-pill);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s var(--ease-out);
+}
+
+.btn-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
+
+.btn-pill__go {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  font-size: 17px;
+  color: var(--ink);
+  background: var(--accent);
+  border-radius: 50%;
+  transition:
+    background 0.25s var(--ease-out),
+    box-shadow 0.25s var(--ease-out);
+}
+
+.btn-pill:hover .btn-pill__go {
+  background: var(--accent-deep);
+  box-shadow: var(--glow-amber);
+}
+
+/* solid amber capsule */
+.btn-amber {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 22px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--accent);
+  border-radius: var(--r-pill);
+  box-shadow: var(--shadow-card);
+  transition:
+    background 0.22s var(--ease-out),
+    transform 0.22s var(--ease-out),
+    box-shadow 0.22s var(--ease-out);
+}
+
+.btn-amber:hover {
+  background: var(--accent-deep);
+  transform: translateY(-2px);
+  box-shadow: var(--glow-amber);
+}
+
+/* translucent capsule */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 22px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-pill);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  transition:
+    background 0.22s var(--ease-out),
+    transform 0.22s var(--ease-out),
+    box-shadow 0.22s var(--ease-out);
+}
+
+.btn-ghost:hover {
+  background: var(--glass-solid);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+/* round icon button, as used by the floating rail */
+.btn-round {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  font-size: 17px;
+  color: var(--ink-2);
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  box-shadow: var(--shadow-card);
+  transition:
+    background 0.22s var(--ease-out),
+    color 0.22s var(--ease-out),
+    transform 0.22s var(--ease-out),
+    box-shadow 0.22s var(--ease-out);
+}
+
+.btn-round:hover {
+  transform: translateY(-2px);
+  background: var(--glass-solid);
+}
+
+.btn-round--on {
+  color: var(--ink);
+  background: var(--accent);
+  border-color: transparent;
+  box-shadow: var(--glow-amber);
+}
+
+/* small metadata capsule */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-pill);
+}
+
+.chip--amber {
+  color: var(--ink);
+  background: var(--accent-soft);
+  border-color: rgba(245, 179, 31, 0.5);
+}
+
+/* ── text treatments ──────────────────────────────────── */
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+
+/* small tracked label */
+.kicker {
+  font-family: var(--font-ui);
+  font-size: var(--t-label);
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.gradient-text {
+  background: linear-gradient(100deg, var(--ink) 0%, var(--accent-deep) 55%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── page sections ────────────────────────────────────── */
+.section {
+  padding: clamp(52px, 7vw, 110px) clamp(16px, 4vw, 60px);
+}
+
+.section__head {
+  max-width: 1100px;
+  margin: 0 0 clamp(26px, 3.4vw, 48px);
+}
+
+.section__title {
+  margin: 12px 0 0;
+  font-size: clamp(34px, 5.4vw, 82px);
+  line-height: 1;
+  white-space: pre-line;
+  color: var(--ink);
+}
+
+.section__lead {
+  max-width: 720px;
+  margin: clamp(14px, 1.8vw, 22px) 0 0;
+  font-size: clamp(15px, 1.25vw, 19px);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+/* ── scroll reveal (v-reveal) ─────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 0.65s var(--ease-out),
+    transform 0.65s var(--ease-out);
+  transition-delay: calc(var(--reveal-i, 0) * 70ms);
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── entrance animations (deck) ───────────────────────── */
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 46px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slamIn {
+  0% {
+    opacity: 0;
+    transform: scale(1.12);
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes wipeIn {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.anim-rise {
+  animation: riseIn 0.62s var(--ease-out) both;
+}
+.anim-slam {
+  animation: slamIn 0.55s var(--ease-snap) both;
+}
+.anim-wipe {
+  animation: wipeIn 0.7s var(--ease-snap) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
